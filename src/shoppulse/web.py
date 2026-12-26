@@ -67,6 +67,12 @@ def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/favicon.ico")
+@app.get("/favicon.svg")
+def favicon() -> FileResponse:
+    return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
+
+
 @app.get("/og.png")
 def og() -> FileResponse:
     return FileResponse(STATIC / "og.png")
